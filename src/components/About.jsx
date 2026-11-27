@@ -1,93 +1,79 @@
-import React, { useRef } from 'react';
-import { motion, useInView } from 'framer-motion';
+import React from 'react';
 
 const About = () => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const stats = [
+    { label: 'Years of engineering', val: '2+' },
+    { label: 'Products shipped', val: '5+' },
+    { label: 'Active startups', val: '2' },
+  ];
 
   return (
-    <section id="about" className="section-padding relative overflow-hidden" ref={ref}>
-      <div className="absolute top-1/2 right-0 -translate-y-1/2 w-96 h-96 bg-slate-200/20 dark:bg-slate-800/10 rounded-full blur-[120px] -z-10" />
-
-      <div className="max-w-[1400px] mx-auto px-6 md:px-12">
-        <div className="grid lg:grid-cols-12 gap-20">
-          {/* Main Story Content */}
-          <div className="lg:col-span-7 space-y-12">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.8 }}
-            >
-              <h2 className="editorial-title mb-12">
-                Engineering Growth through <span className="gradient-text italic">Technical Strategy.</span>
+    <section id="about" className="section-padding border-b border-[var(--border-hairline)]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="lg:col-span-7 space-y-8">
+            <div>
+              <p className="font-mono text-xs text-[var(--accent)] mb-3">About</p>
+              <h2 className="editorial-title mb-6">
+                Technical leadership grounded in shipping real products
               </h2>
-              <div className="space-y-8 text-xl md:text-2xl text-slate-500 dark:text-slate-400 font-medium leading-relaxed">
+              <div className="space-y-5 text-base sm:text-lg text-[var(--text-muted)] leading-relaxed">
                 <p>
-                  Most founders have a vision but lack the technical roadmap to get there. 
-                  <span className="text-slate-900 dark:text-white font-black"> That's where I come in.</span>
+                  Most founders have a clear picture of the problem they want to solve, but no technical roadmap for getting there. That gap is where I work.
                 </p>
                 <p>
-                  As Co-Founder and CTO of The Problem Solvers, I provide the leadership, architecture, and execution needed to build products that last.
-                </p>
-                <p>
-                  I don't just lead a team; I engineer the future of your business by bringing <span className="text-slate-900 dark:text-white font-black">clarity, structure, and scalable execution.</span>
+                  As Co-Founder and CTO of The Problem Solvers, I handle the architecture, engineering decisions, and day-to-day execution so products launch cleanly and hold up under real users.
                 </p>
               </div>
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="grid grid-cols-1 md:grid-cols-2 gap-12 pt-12 border-t border-slate-200 dark:border-slate-800"
-            >
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-8 border-t border-[var(--border-hairline)]">
               <div>
-                <h4 className="text-sm font-black uppercase tracking-widest text-slate-400 mb-4">The CTO Vision</h4>
-                <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-                  I believe that technical excellence is a business's greatest competitive advantage. Every architecture I design is built with one goal: to empower founders to scale without limits.
+                <h3 className="text-sm font-semibold text-[var(--text-main)] mb-2">
+                  How I approach architecture
+                </h3>
+                <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                  Keep systems simple enough to ship fast, and structured enough that your team can keep building on them a year later.
                 </p>
               </div>
               <div>
-                <h4 className="text-sm font-black uppercase tracking-widest text-slate-400 mb-4">The Foundation</h4>
-                <p className="text-slate-600 dark:text-slate-400 leading-relaxed italic">
-                  Driven by a commitment to excellence and a faith-centered approach to every project. "I can do all things through Christ who strengthens me." Philippians 4:13
+                <h3 className="text-sm font-semibold text-[var(--text-main)] mb-2">
+                  Foundation
+                </h3>
+                <p className="text-sm text-[var(--text-muted)] leading-relaxed">
+                  Faith-centered work ethic, honest timelines, and taking ownership of every system I put my name on.
                 </p>
               </div>
-            </motion.div>
+            </div>
           </div>
 
-          {/* Stats / Sidebar Section */}
           <div className="lg:col-span-5">
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="glass-card rounded-[3.5rem] p-12 sticky top-40"
-            >
-              <div className="space-y-12">
-                {[
-                  { label: "Years of Engineering", val: "2+" },
-                  { val: "5+", label: "Products Launched" },
-                  { val: "2", label: "Active Startups" },
-                ].map((stat, i) => (
-                  <div key={i} className="flex items-end justify-between border-b border-slate-200 dark:border-slate-800 pb-8 last:border-0 last:pb-0">
-                    <span className="text-xs font-black uppercase tracking-[0.3em] text-slate-400">{stat.label}</span>
-                    <span className="text-6xl font-black tracking-tighter gradient-text">{stat.val}</span>
+            <div className="surface-card p-6 sm:p-8 lg:sticky lg:top-24">
+              <div className="divide-y divide-[var(--border-hairline)]">
+                {stats.map((stat) => (
+                  <div key={stat.label} className="py-5 first:pt-0 last:pb-0 flex items-baseline justify-between gap-4">
+                    <span className="text-sm text-[var(--text-muted)]">{stat.label}</span>
+                    <span className="font-display text-3xl sm:text-4xl font-semibold tabular-nums text-[var(--text-main)]">
+                      {stat.val}
+                    </span>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-12 pt-12 border-t border-slate-200 dark:border-slate-800">
-                <p className="text-sm font-bold text-slate-500 mb-6 uppercase tracking-widest">Currently Building</p>
-                <div className="flex flex-wrap gap-3">
-                  {['Syntax', 'Skholar', 'TPS'].map(tag => (
-                    <span key={tag} className="px-4 py-2 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[10px] font-black uppercase tracking-widest">
+              <div className="mt-6 pt-6 border-t border-[var(--border-hairline)]">
+                <p className="text-xs font-medium text-[var(--text-subtle)] mb-3">Currently building</p>
+                <div className="flex flex-wrap gap-2">
+                  {['Syntax', 'Skholar', 'The Problem Solvers'].map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-3 py-1.5 rounded-lg bg-[var(--surface-subtle)] text-xs font-medium text-[var(--text-main)]"
+                    >
                       {tag}
                     </span>
                   ))}
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </div>

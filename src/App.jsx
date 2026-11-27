@@ -1,8 +1,7 @@
 import React, { Suspense, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 
-// Components
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -15,7 +14,6 @@ import Footer from './components/Footer';
 import Resume from './components/Resume';
 import WhatsAppButton from './components/WhatsAppButton';
 
-// Conversion flow: Problem → Guide → Services → Proof → Process → CTA
 const PortfolioHome = () => {
   useEffect(() => {
     const hash = window.location.hash;
@@ -29,13 +27,13 @@ const PortfolioHome = () => {
     <>
       <Navbar />
       <main>
-        <Hero />          {/* I understand your problem */}
-        <About />         {/* I can guide you */}
-        <Process />       {/* Here's how I work | builds trust early */}
-        <Skills />        {/* Here's what I offer */}
-        <Projects />      {/* Here's proof */}
-        <Experience />    {/* Track record */}
-        <Contact />       {/* Let's start */}
+        <Hero />
+        <About />
+        <Process />
+        <Skills />
+        <Projects />
+        <Experience />
+        <Contact />
       </main>
       <Footer />
       <WhatsAppButton />
@@ -43,16 +41,31 @@ const PortfolioHome = () => {
   );
 };
 
+const NotFound = () => (
+  <main className="min-h-screen flex flex-col items-center justify-center px-6 text-center">
+    <p className="font-mono text-xs text-[var(--accent)] mb-3">404</p>
+    <h1 className="font-display text-3xl font-semibold text-[var(--text-main)] mb-3">
+      Page not found
+    </h1>
+    <p className="text-base text-[var(--text-muted)] mb-6 max-w-md">
+      The link you followed doesn&apos;t exist on this site.
+    </p>
+    <Link to="/" className="btn-primary">
+      Back to home
+    </Link>
+  </main>
+);
+
 function App() {
   return (
     <ThemeProvider>
       <Router>
-        <div className="min-h-screen bg-white dark:bg-[#020617] transition-colors duration-500">
-          <Suspense fallback={<div className="h-screen w-full flex items-center justify-center">Loading...</div>}>
+        <div className="min-h-screen bg-[var(--bg-main)] transition-colors duration-300">
+          <Suspense fallback={<div className="h-screen w-full flex items-center justify-center text-sm text-[var(--text-muted)]">Loading…</div>}>
             <Routes>
               <Route path="/" element={<PortfolioHome />} />
               <Route path="/resume" element={<Resume />} />
-              <Route path="*" element={<PortfolioHome />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
         </div>
